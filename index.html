@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>МегаДата — диагностика грузового транспорта</title>
 <link rel="canonical" href="https://megadata.pro">
-<meta http-equiv="refresh" content="0; url=https://megadata.pro">
+<meta http-equiv="refresh" content="3; url=https://megadata.pro/?utm_source=github-pages&amp;utm_medium=redirect&amp;utm_content=nojs">
 <meta name="description" content="МегаДата — интегратор AI и экосреды для диагностики грузового транспорта. Коды ошибок, тренажёр, бот-диагност. megadata.pro">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -21,9 +21,20 @@ a{color:#4a9eff;text-decoration:none}
 <div class="box">
 <h1>МегаДата</h1>
 <p>Экосреда для диагностики грузового транспорта: коды ошибок, тренажёр электрики, бот-диагност.</p>
-<p><a class="big" href="https://megadata.pro">Перейти на megadata.pro →</a></p>
+<p><a class="big" id="go" href="https://megadata.pro/?utm_source=github-pages&amp;utm_medium=redirect&amp;utm_content=manual">Перейти на megadata.pro →</a></p>
 <p style="margin-top:22px;font-size:.9em">Открытая база кодов SITRAK — <a href="https://github.com/STAS63-bit/sitrak-error-codes">на GitHub</a></p>
 </div>
-<script>location.replace("https://megadata.pro");</script>
+<script>
+(function(){
+  // Куда ушёл человек — видно в Метрике по рефереру. ОТКУДА он попал сюда, на github.io,
+  // счётчика тут нет и не будет (лишний счётчик засорит статистику самого сайта),
+  // поэтому источник прокидываем меткой в адрес перехода.
+  var src = 'direct';
+  try { if (document.referrer) src = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
+  var url = 'https://megadata.pro/?utm_source=github-pages&utm_medium=redirect&utm_content=' + encodeURIComponent(src);
+  var a = document.getElementById('go'); if (a) a.href = url;
+  location.replace(url);
+})();
+</script>
 </body>
 </html>
